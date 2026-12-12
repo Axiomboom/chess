@@ -50,6 +50,7 @@
       background-color: #1b1a18;
       color: #f1f0ee;
       font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -104,13 +105,13 @@
 
     #board-stage-inner {
       width: 100%;
-      max-width: 520px;
+      max-width: 600px;
     }
     @media (min-width: 960px) {
       #board-stage-inner {
-        width: min(72vh, calc(100vw - 500px));
-        max-width: 700px;
-        min-width: 360px;
+        width: min(84vh, calc(100vw - 560px));
+        max-width: 780px;
+        min-width: 420px;
       }
     }
 
@@ -178,12 +179,12 @@
     }
 
     .coord-rank {
-      position: absolute; top: 3px; left: 4px;
-      font-size: 10px; font-weight: 800; pointer-events: none; z-index: 2; line-height: 1;
+      position: absolute; top: 4px; left: 5px;
+      font-size: 12px; font-weight: 800; pointer-events: none; z-index: 2; line-height: 1;
     }
     .coord-file {
-      position: absolute; bottom: 3px; right: 4px;
-      font-size: 10px; font-weight: 800; pointer-events: none; z-index: 2; line-height: 1;
+      position: absolute; bottom: 4px; right: 5px;
+      font-size: 12px; font-weight: 800; pointer-events: none; z-index: 2; line-height: 1;
     }
     .square.light .coord-rank, .square.light .coord-file { color: var(--sq-dark); }
     .square.dark  .coord-rank, .square.dark  .coord-file { color: var(--sq-light); }
@@ -287,10 +288,10 @@
 
     /* Vertical Eval Bar */
     #eval-bar-container {
-      width: 28px;
+      width: 34px;
       background: #2b2926;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -306,8 +307,8 @@
     }
     #eval-bar-text {
       position: absolute; left: 0; right: 0; text-align: center;
-      font-size: 9px; font-weight: 800; letter-spacing: -0.3px;
-      pointer-events: none; z-index: 2; padding: 3px 0;
+      font-size: 11px; font-weight: 800; letter-spacing: -0.3px;
+      pointer-events: none; z-index: 2; padding: 4px 0;
     }
 
     /* Segmented Tabs */
@@ -316,30 +317,31 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       background: #1b1a18;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     #seg-indicator {
       position: absolute;
-      top: 4px; bottom: 4px; left: 4px;
-      width: calc(20% - 1.6px);
+      top: 5px; bottom: 5px; left: 5px;
+      width: calc(20% - 2px);
       background: #302e2b;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .seg-btn {
       position: relative; z-index: 2;
-      padding: 7px 2px; font-size: 11px; font-weight: 700;
+      padding: 10px 4px; font-size: 13px; font-weight: 700;
       color: #9e9b97; transition: color 0.15s; white-space: nowrap;
     }
     .seg-btn.active { color: #ffffff; }
 
     .move-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 6px; border-radius: 6px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 7px; cursor: pointer;
+      font-size: 14px;
       transition: background 0.12s ease;
     }
     .move-pill:hover { background: rgba(255, 255, 255, 0.08); }
@@ -362,115 +364,111 @@
 <div id="app-shell">
 
   <!-- SLIM LEFT SIDEBAR (Desktop >= 960px) -->
-  <aside class="hidden min-[960px]:flex flex-col items-center w-[72px] bg-neo-card border-r border-white/10 py-3 gap-2 shrink-0 select-none z-20">
-    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#8ec555] to-[#5d8e35] flex items-center justify-center shadow-lg mb-2" title="ChessFree Neo">
+  <aside class="hidden min-[960px]:flex flex-col items-center w-[86px] bg-neo-card border-r border-white/10 py-4 gap-2.5 shrink-0 select-none z-20">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8ec555] to-[#5d8e35] flex items-center justify-center shadow-lg mb-2" title="ChessFree Neo">
       <i class="fa-solid fa-chess-knight text-white text-2xl"></i>
     </div>
 
-    <button id="side-btn-play" title="Play Bots / Local" class="w-12 h-12 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-0.5 text-neo-muted hover:text-white transition">
-      <i class="fa-solid fa-robot text-lg text-neo-green"></i>
-      <span class="text-[9px] font-bold">Play</span>
+    <button id="side-btn-play" title="Play Bots / Local" class="w-16 h-14 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-1 text-neo-muted hover:text-white transition">
+      <i class="fa-solid fa-robot text-xl text-neo-green"></i>
+      <span class="text-[11px] font-bold">Play</span>
     </button>
-    <button id="side-btn-online" title="Live Multiplayer" class="w-12 h-12 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-0.5 text-neo-muted hover:text-white transition relative">
-      <i class="fa-solid fa-globe text-lg text-emerald-400"></i>
-      <span class="text-[9px] font-bold">Online</span>
-      <span id="side-sb-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+    <button id="side-btn-online" title="Live Multiplayer" class="w-16 h-14 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-1 text-neo-muted hover:text-white transition relative">
+      <i class="fa-solid fa-globe text-xl text-emerald-400"></i>
+      <span class="text-[11px] font-bold">Online</span>
+      <span id="side-sb-dot" class="absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-amber-400"></span>
     </button>
-    <button id="side-btn-review" title="Unlimited Game Review" class="w-12 h-12 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-0.5 text-neo-muted hover:text-white transition">
-      <i class="fa-solid fa-wand-magic-sparkles text-lg text-sky-400"></i>
-      <span class="text-[9px] font-bold">Review</span>
+    <button id="side-btn-review" title="Unlimited Game Review" class="w-16 h-14 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-1 text-neo-muted hover:text-white transition">
+      <i class="fa-solid fa-wand-magic-sparkles text-xl text-sky-400"></i>
+      <span class="text-[11px] font-bold">Review</span>
     </button>
-    <button id="side-btn-moves" title="Moves & Live Analysis" class="w-12 h-12 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-0.5 text-neo-muted hover:text-white transition">
-      <i class="fa-solid fa-microchip text-lg text-amber-400"></i>
-      <span class="text-[9px] font-bold">Analyze</span>
+    <button id="side-btn-moves" title="Moves & Live Analysis" class="w-16 h-14 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-1 text-neo-muted hover:text-white transition">
+      <i class="fa-solid fa-microchip text-xl text-amber-400"></i>
+      <span class="text-[11px] font-bold">Analyze</span>
     </button>
-    <button id="side-btn-pgn" title="PGN / FEN" class="w-12 h-12 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-0.5 text-neo-muted hover:text-white transition">
-      <i class="fa-solid fa-file-import text-lg text-purple-400"></i>
-      <span class="text-[9px] font-bold">PGN</span>
+    <button id="side-btn-pgn" title="PGN / FEN" class="w-16 h-14 rounded-xl hover:bg-neo-hover flex flex-col items-center justify-center gap-1 text-neo-muted hover:text-white transition">
+      <i class="fa-solid fa-file-import text-xl text-purple-400"></i>
+      <span class="text-[11px] font-bold">PGN</span>
     </button>
 
-    <div class="mt-auto flex flex-col items-center gap-2 pt-2 border-t border-white/10 w-full">
-      <button id="side-btn-theme" title="Cycle Board Theme" class="w-10 h-10 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border flex items-center justify-center text-neo-muted hover:text-white transition">
+    <div class="mt-auto flex flex-col items-center gap-2.5 pt-3 border-t border-white/10 w-full">
+      <button id="side-btn-theme" title="Cycle Board Theme" class="w-12 h-12 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border flex items-center justify-center text-lg text-neo-muted hover:text-white transition">
         <i class="fa-solid fa-palette"></i>
       </button>
-      <button id="side-btn-sound" title="Toggle Sound" class="w-10 h-10 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border flex items-center justify-center text-neo-green transition">
+      <button id="side-btn-sound" title="Toggle Sound" class="w-12 h-12 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border flex items-center justify-center text-lg text-neo-green transition">
         <i class="fa-solid fa-volume-high" id="side-sound-icon"></i>
-      </button>
-      <button id="side-btn-settings" title="Supabase Settings" class="w-10 h-10 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border flex items-center justify-center text-emerald-400 transition">
-        <i class="fa-solid fa-database"></i>
       </button>
     </div>
   </aside>
 
   <!-- MOBILE TOP HEADER (< 960px) -->
-  <header class="min-[960px]:hidden flex items-center justify-between px-3 py-2 bg-neo-card border-b border-white/10 sticky top-0 z-30">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-neo-green flex items-center justify-center shrink-0">
-        <i class="fa-solid fa-chess-knight text-white text-base"></i>
+  <header class="min-[960px]:hidden flex items-center justify-between px-3.5 py-2.5 bg-neo-card border-b border-white/10 sticky top-0 z-30">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-neo-green flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-chess-knight text-white text-xl"></i>
       </div>
       <div class="min-w-0">
-        <div class="font-extrabold text-sm text-white leading-tight">Chess<span class="text-neo-green">Free</span></div>
-        <div class="flex items-center gap-1.5 text-[10px] text-neo-muted">
-          <span id="mob-eng-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <div class="font-extrabold text-base text-white leading-tight">Chess<span class="text-neo-green">Free</span></div>
+        <div class="flex items-center gap-1.5 text-xs text-neo-muted">
+          <span id="mob-eng-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="mob-eng-text" class="truncate">Loading SF 19...</span>
         </div>
       </div>
     </div>
-    <div class="flex items-center gap-1.5">
-      <button id="mob-btn-theme" class="w-8 h-8 rounded-lg bg-neo-ctrl neo-border text-xs text-neo-muted hover:text-white"><i class="fa-solid fa-palette"></i></button>
-      <button id="mob-btn-sound" class="w-8 h-8 rounded-lg bg-neo-ctrl neo-border text-xs text-neo-green"><i class="fa-solid fa-volume-high" id="mob-sound-icon"></i></button>
-      <button id="mob-btn-settings" class="w-8 h-8 rounded-lg bg-neo-ctrl neo-border text-xs text-emerald-400"><i class="fa-solid fa-database"></i></button>
+    <div class="flex items-center gap-2">
+      <button id="mob-btn-theme" class="w-10 h-10 rounded-xl bg-neo-ctrl neo-border text-sm text-neo-muted hover:text-white"><i class="fa-solid fa-palette"></i></button>
+      <button id="mob-btn-sound" class="w-10 h-10 rounded-xl bg-neo-ctrl neo-border text-sm text-neo-green"><i class="fa-solid fa-volume-high" id="mob-sound-icon"></i></button>
     </div>
   </header>
 
   <!-- CENTER FLEXIBLE BOARD STAGE -->
-  <main class="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+  <main class="flex-1 flex flex-col items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div id="board-stage-inner" class="flex flex-col">
 
       <!-- Status / Opening / Engine Pill Bar -->
-      <div class="flex items-center justify-between gap-2 mb-1.5 pl-9 text-xs">
+      <div class="flex items-center justify-between gap-2 mb-2 pl-10 text-sm">
         <span id="opening-label" class="font-semibold text-neo-muted truncate">
           <i class="fa-solid fa-book-open mr-1.5 text-neo-green/80"></i>Starting Position
         </span>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span id="fairplay-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold">
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="fairplay-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold">
             <i class="fa-solid fa-shield-halved mr-1"></i>Fair-Play
           </span>
-          <span id="engine-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-neo-card neo-border text-[10px] font-bold text-neo-muted">
-            <span id="eng-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="engine-pill" class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neo-card neo-border text-xs font-bold text-neo-muted">
+            <span id="eng-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="eng-text">Loading SF 19...</span>
           </span>
         </div>
       </div>
 
       <!-- Online Action Banner (Draw Offer / Rematch) -->
-      <div id="online-banner" class="hidden mb-2 pl-9">
-        <div class="p-2.5 rounded-xl bg-neo-card border border-emerald-500/50 flex items-center justify-between gap-2 text-xs shadow-lg">
+      <div id="online-banner" class="hidden mb-2.5 pl-10">
+        <div class="p-3 rounded-xl bg-neo-card border border-emerald-500/50 flex items-center justify-between gap-2 text-sm shadow-lg">
           <span id="online-banner-text" class="font-bold text-white truncate">Notification</span>
-          <div id="online-banner-actions" class="flex items-center gap-1.5 shrink-0"></div>
+          <div id="online-banner-actions" class="flex items-center gap-2 shrink-0"></div>
         </div>
       </div>
 
       <!-- Top Player Bar -->
-      <div class="flex items-center justify-between mb-1.5 pl-9">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-neo-card neo-border flex items-center justify-center text-lg shrink-0 relative">
+      <div class="flex items-center justify-between mb-2 pl-10">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-neo-card neo-border flex items-center justify-center text-2xl shrink-0 relative">
             <span id="top-avatar">🧔</span>
-            <span id="top-online-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-neo-bg bg-neo-muted"></span>
+            <span id="top-online-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-neo-bg bg-neo-muted"></span>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span id="top-name" class="font-bold text-sm text-white truncate">Antonio</span>
-              <span id="top-elo" class="tabular text-[10px] font-bold px-1.5 py-0.5 rounded bg-neo-card neo-border text-neo-muted">1900</span>
+            <div class="flex items-center gap-2">
+              <span id="top-name" class="font-bold text-base sm:text-lg text-white truncate">Antonio</span>
+              <span id="top-elo" class="tabular text-xs font-bold px-2 py-0.5 rounded bg-neo-card neo-border text-neo-muted">1900</span>
             </div>
-            <div id="top-captured" class="flex items-center gap-0.5 h-4 text-xs text-neo-muted"></div>
+            <div id="top-captured" class="flex items-center gap-0.5 h-5 text-sm text-neo-muted"></div>
           </div>
         </div>
-        <div id="top-clock" class="tabular px-3 py-1 rounded-lg bg-neo-card neo-border font-mono font-bold text-base text-neo-muted min-w-[74px] text-center">10:00</div>
+        <div id="top-clock" class="tabular px-4 py-1.5 rounded-xl bg-neo-card neo-border font-mono font-extrabold text-xl sm:text-2xl text-neo-muted min-w-[96px] text-center">10:00</div>
       </div>
 
       <!-- Eval Bar + Square Board -->
-      <div class="flex items-stretch gap-2">
+      <div class="flex items-stretch gap-2.5">
         <div id="eval-bar-container" title="Stockfish 19 Evaluation">
           <div id="eval-bar-text" class="tabular bottom-1 text-neo-bg">0.0</div>
           <div id="eval-bar-fill"></div>
@@ -485,46 +483,46 @@
       </div>
 
       <!-- Bottom Player Bar -->
-      <div class="flex items-center justify-between mt-1.5 pl-9">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-neo-green/15 border border-neo-green/40 flex items-center justify-center text-lg shrink-0 relative">
+      <div class="flex items-center justify-between mt-2 pl-10">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-neo-green/15 border border-neo-green/40 flex items-center justify-center text-2xl shrink-0 relative">
             <span id="bottom-avatar">👤</span>
-            <span id="bottom-online-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-neo-bg bg-emerald-400"></span>
+            <span id="bottom-online-dot" class="hidden absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-neo-bg bg-emerald-400"></span>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span id="bottom-name" class="font-bold text-sm text-white truncate">You</span>
-              <span id="bottom-elo" class="tabular text-[10px] font-bold px-1.5 py-0.5 rounded bg-neo-card neo-border text-neo-muted">1200</span>
+            <div class="flex items-center gap-2">
+              <span id="bottom-name" class="font-bold text-base sm:text-lg text-white truncate">You</span>
+              <span id="bottom-elo" class="tabular text-xs font-bold px-2 py-0.5 rounded bg-neo-card neo-border text-neo-muted">1200</span>
             </div>
-            <div id="bottom-captured" class="flex items-center gap-0.5 h-4 text-xs text-neo-muted"></div>
+            <div id="bottom-captured" class="flex items-center gap-0.5 h-5 text-sm text-neo-muted"></div>
           </div>
         </div>
-        <div id="bottom-clock" class="tabular px-3 py-1 rounded-lg bg-white text-neo-bg font-mono font-bold text-base min-w-[74px] text-center shadow">10:00</div>
+        <div id="bottom-clock" class="tabular px-4 py-1.5 rounded-xl bg-white text-neo-bg font-mono font-extrabold text-xl sm:text-2xl min-w-[96px] text-center shadow">10:00</div>
       </div>
 
       <!-- Board Action & Playback Controls -->
-      <div class="flex items-center justify-between mt-2.5 pl-9 gap-2 flex-wrap">
-        <div class="flex items-center gap-1.5">
-          <button id="btn-flip" title="Flip Board (F)" class="px-2.5 py-1.5 rounded-lg bg-neo-card hover:bg-neo-hover neo-border text-xs font-semibold text-neo-text transition"><i class="fa-solid fa-retweet mr-1 text-neo-muted"></i>Flip</button>
-          <button id="btn-undo" title="Undo Move" class="px-2.5 py-1.5 rounded-lg bg-neo-card hover:bg-neo-hover neo-border text-xs font-semibold text-neo-text transition"><i class="fa-solid fa-rotate-left mr-1 text-neo-muted"></i>Undo</button>
-          <button id="btn-resign" title="Resign" class="px-2.5 py-1.5 rounded-lg bg-neo-card hover:bg-red-950/60 neo-border text-xs font-semibold text-red-400 transition"><i class="fa-solid fa-flag mr-1"></i>Resign</button>
+      <div class="flex items-center justify-between mt-3 pl-10 gap-2 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button id="btn-flip" title="Flip Board (F)" class="px-3.5 py-2 rounded-xl bg-neo-card hover:bg-neo-hover neo-border text-sm font-semibold text-neo-text transition"><i class="fa-solid fa-retweet mr-1.5 text-neo-muted"></i>Flip</button>
+          <button id="btn-undo" title="Undo Move" class="px-3.5 py-2 rounded-xl bg-neo-card hover:bg-neo-hover neo-border text-sm font-semibold text-neo-text transition"><i class="fa-solid fa-rotate-left mr-1.5 text-neo-muted"></i>Undo</button>
+          <button id="btn-resign" title="Resign" class="px-3.5 py-2 rounded-xl bg-neo-card hover:bg-red-950/60 neo-border text-sm font-semibold text-red-400 transition"><i class="fa-solid fa-flag mr-1.5"></i>Resign</button>
         </div>
-        <div class="flex items-center gap-1 bg-neo-card p-1 rounded-xl neo-border">
-          <button id="btn-nav-start" title="Start (Up)" class="w-7 h-7 rounded-lg hover:bg-neo-hover text-xs"><i class="fa-solid fa-backward-fast"></i></button>
-          <button id="btn-nav-prev" title="Prev (Left)" class="w-7 h-7 rounded-lg hover:bg-neo-hover text-xs"><i class="fa-solid fa-chevron-left"></i></button>
-          <button id="btn-nav-next" title="Next (Right)" class="w-7 h-7 rounded-lg hover:bg-neo-hover text-xs"><i class="fa-solid fa-chevron-right"></i></button>
-          <button id="btn-nav-end" title="End (Down)" class="w-7 h-7 rounded-lg hover:bg-neo-hover text-xs"><i class="fa-solid fa-forward-fast"></i></button>
+        <div class="flex items-center gap-1.5 bg-neo-card p-1.5 rounded-xl neo-border">
+          <button id="btn-nav-start" title="Start (Up)" class="w-9 h-9 rounded-lg hover:bg-neo-hover text-sm"><i class="fa-solid fa-backward-fast"></i></button>
+          <button id="btn-nav-prev" title="Prev (Left)" class="w-9 h-9 rounded-lg hover:bg-neo-hover text-sm"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="btn-nav-next" title="Next (Right)" class="w-9 h-9 rounded-lg hover:bg-neo-hover text-sm"><i class="fa-solid fa-chevron-right"></i></button>
+          <button id="btn-nav-end" title="End (Down)" class="w-9 h-9 rounded-lg hover:bg-neo-hover text-sm"><i class="fa-solid fa-forward-fast"></i></button>
         </div>
       </div>
 
     </div>
   </main>
 
-  <!-- RIGHT SIDE PANEL (380px on Desktop, Full Width Below on Mobile) -->
-  <aside class="w-full min-[960px]:w-[380px] bg-neo-card border-t min-[960px]:border-t-0 min-[960px]:border-l border-white/10 flex flex-col shrink-0 min-[960px]:h-screen">
+  <!-- RIGHT SIDE PANEL (450px on Desktop, Full Width Below on Mobile) -->
+  <aside class="w-full min-[960px]:w-[450px] bg-neo-card border-t min-[960px]:border-t-0 min-[960px]:border-l border-white/10 flex flex-col shrink-0 min-[960px]:h-screen">
 
     <!-- Segmented 5-Tab Bar -->
-    <div class="p-3 pb-2 shrink-0">
+    <div class="p-3.5 pb-2.5 shrink-0">
       <div class="seg-tabs">
         <div id="seg-indicator"></div>
         <button id="tab-btn-play" class="seg-btn active">Play</button>
@@ -536,169 +534,174 @@
     </div>
 
     <!-- TAB 1: PLAY BOTS / PASS & PLAY -->
-    <div id="tab-play" class="tab-pane flex-1 overflow-y-auto px-3.5 pb-4 space-y-3.5">
+    <div id="tab-play" class="tab-pane flex-1 overflow-y-auto px-4 pb-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="font-extrabold text-sm text-white">Play Stockfish 19</h2>
-        <span id="bot-thinking-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-neo-green/20 text-neo-green animate-pulse">SF 19 thinking...</span>
+        <h2 class="font-extrabold text-base text-white">Play Stockfish 19</h2>
+        <span id="bot-thinking-pill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-neo-green/20 text-neo-green animate-pulse">SF 19 thinking...</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <button id="mode-bot-btn" class="py-2 rounded-xl bg-neo-green/15 border-2 border-neo-green text-white font-bold text-xs"><i class="fa-solid fa-robot mr-1.5"></i>SF 19 Bots</button>
-        <button id="mode-local-btn" class="py-2 rounded-xl bg-neo-bg border-2 border-white/10 text-neo-muted font-bold text-xs hover:text-white"><i class="fa-solid fa-user-group mr-1.5"></i>Pass & Play</button>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="mode-bot-btn" class="py-2.5 rounded-xl bg-neo-green/15 border-2 border-neo-green text-white font-bold text-sm"><i class="fa-solid fa-robot mr-1.5"></i>SF 19 Bots</button>
+        <button id="mode-local-btn" class="py-2.5 rounded-xl bg-neo-bg border-2 border-white/10 text-neo-muted font-bold text-sm hover:text-white"><i class="fa-solid fa-user-group mr-1.5"></i>Pass & Play</button>
       </div>
 
-      <div id="bot-list-wrap" class="space-y-1.5">
-        <div class="text-[10px] font-bold text-neo-muted uppercase tracking-wider">Select Bot</div>
-        <div id="bot-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+      <div id="bot-list-wrap" class="space-y-2">
+        <div class="text-xs font-bold text-neo-muted uppercase tracking-wider">Select Bot</div>
+        <div id="bot-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
       </div>
 
-      <div class="space-y-1.5">
-        <div class="text-[10px] font-bold text-neo-muted uppercase tracking-wider">Time Control</div>
-        <div class="grid grid-cols-3 gap-1.5" id="local-tc-grid">
-          <button data-base="0" data-inc="0" class="tc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-xs font-bold hover:bg-neo-hover">∞ Free</button>
-          <button data-base="180" data-inc="2" class="tc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-xs font-bold hover:bg-neo-hover">3+2</button>
-          <button data-base="600" data-inc="0" class="tc-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-xs font-bold">10+0</button>
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-neo-muted uppercase tracking-wider">Time Control</div>
+        <div class="grid grid-cols-3 gap-2" id="local-tc-grid">
+          <button data-base="0" data-inc="0" class="tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">∞ Free</button>
+          <button data-base="180" data-inc="2" class="tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">3+2</button>
+          <button data-base="300" data-inc="0" class="tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">5+0</button>
+          <button data-base="600" data-inc="0" class="tc-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold">10+0</button>
+          <button data-base="900" data-inc="10" class="tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">15+10</button>
+          <button data-base="1800" data-inc="0" class="tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">30+0</button>
         </div>
       </div>
 
-      <div class="space-y-1.5">
-        <div class="text-[10px] font-bold text-neo-muted uppercase tracking-wider">Play As</div>
-        <div class="grid grid-cols-3 gap-1.5" id="local-side-grid">
-          <button data-side="w" class="side-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-xs font-bold">♔ White</button>
-          <button data-side="random" class="side-btn py-1.5 rounded-lg bg-neo-bg neo-border text-neo-muted text-xs font-bold">🎲 Rand</button>
-          <button data-side="b" class="side-btn py-1.5 rounded-lg bg-neo-bg neo-border text-neo-muted text-xs font-bold">♚ Black</button>
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-neo-muted uppercase tracking-wider">Play As</div>
+        <div class="grid grid-cols-3 gap-2" id="local-side-grid">
+          <button data-side="w" class="side-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold">♔ White</button>
+          <button data-side="random" class="side-btn py-2.5 rounded-xl bg-neo-bg neo-border text-neo-muted text-sm font-bold">🎲 Rand</button>
+          <button data-side="b" class="side-btn py-2.5 rounded-xl bg-neo-bg neo-border text-neo-muted text-sm font-bold">♚ Black</button>
         </div>
       </div>
 
-      <button id="btn-new-game" class="btn-green w-full py-3 rounded-xl text-white font-extrabold text-sm">
+      <button id="btn-new-game" class="btn-green w-full py-3.5 rounded-xl text-white font-extrabold text-base">
         <i class="fa-solid fa-play mr-1.5"></i>Start New Game
       </button>
     </div>
 
     <!-- TAB 2: SUPABASE LIVE MULTIPLAYER -->
-    <div id="tab-online" class="tab-pane hidden flex-1 overflow-y-auto px-3.5 pb-4 space-y-3">
+    <div id="tab-online" class="tab-pane hidden flex-1 overflow-y-auto px-4 pb-5 space-y-3.5">
       <!-- Live Connection Pill -->
-      <div class="p-2.5 rounded-xl bg-neo-bg neo-border flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="sb-conn-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-          <span id="sb-conn-text" class="text-xs font-bold text-white truncate">Connecting Supabase...</span>
+      <div class="p-3 rounded-xl bg-neo-bg neo-border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="sb-conn-dot" class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+          <span id="sb-conn-text" class="text-sm font-bold text-white truncate">Connecting Multiplayer...</span>
         </div>
-        <button id="btn-open-sb-settings" class="px-2 py-1 rounded-lg bg-neo-ctrl hover:bg-neo-hover neo-border text-[10px] font-bold text-emerald-400 shrink-0">
-          <i class="fa-solid fa-gear mr-1"></i>SQL / Keys
+        <button id="btn-reconnect-online" class="px-2.5 py-1.5 rounded-lg bg-neo-ctrl hover:bg-neo-hover neo-border text-xs font-bold text-emerald-400 shrink-0">
+          <i class="fa-solid fa-arrows-rotate mr-1"></i>Reconnect
         </button>
       </div>
 
       <!-- Player Nickname -->
-      <div class="p-2.5 rounded-xl bg-neo-bg neo-border space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] font-bold text-neo-muted uppercase">
+      <div class="p-3 rounded-xl bg-neo-bg neo-border space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-neo-muted uppercase">
           <span>Your Nickname</span>
           <span id="player-id-tag" class="font-mono"></span>
         </div>
-        <div class="flex gap-1.5">
-          <input id="player-name-input" type="text" maxlength="20" class="flex-1 px-2.5 py-1.5 rounded-lg bg-neo-card neo-border text-xs font-bold text-white focus:outline-none focus:border-neo-green" />
-          <button id="btn-save-name" class="px-3 py-1.5 rounded-lg bg-neo-ctrl hover:bg-neo-hover neo-border text-xs font-bold text-neo-green">Save</button>
+        <div class="flex gap-2">
+          <input id="player-name-input" type="text" maxlength="20" class="flex-1 px-3 py-2 rounded-xl bg-neo-card neo-border text-sm font-bold text-white focus:outline-none focus:border-neo-green" />
+          <button id="btn-save-name" class="px-4 py-2 rounded-xl bg-neo-ctrl hover:bg-neo-hover neo-border text-sm font-bold text-neo-green">Save</button>
         </div>
       </div>
 
       <!-- LOBBY VIEW -->
-      <div id="online-lobby-view" class="space-y-3">
+      <div id="online-lobby-view" class="space-y-3.5">
         <!-- Create Match Card -->
-        <div class="p-3 rounded-2xl bg-gradient-to-br from-[#233228] to-neo-bg border border-emerald-500/35 space-y-2.5">
-          <div class="font-extrabold text-xs text-white"><i class="fa-solid fa-plus-circle text-emerald-400 mr-1.5"></i>Create Online Match</div>
-          <div class="grid grid-cols-5 gap-1" id="online-tc-grid">
-            <button data-tc="1+0" data-ms="60000" data-inc="0" class="otc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-[11px] font-bold">1+0</button>
-            <button data-tc="3+0" data-ms="180000" data-inc="0" class="otc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-[11px] font-bold">3+0</button>
-            <button data-tc="3+2" data-ms="180000" data-inc="2000" class="otc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-[11px] font-bold">3+2</button>
-            <button data-tc="5+0" data-ms="300000" data-inc="0" class="otc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-[11px] font-bold">5+0</button>
-            <button data-tc="10+0" data-ms="600000" data-inc="0" class="otc-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-[11px] font-bold">10+0</button>
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-[#233228] to-neo-bg border border-emerald-500/35 space-y-3">
+          <div class="font-extrabold text-sm text-white"><i class="fa-solid fa-plus-circle text-emerald-400 mr-1.5"></i>Create Online Match</div>
+          <div class="grid grid-cols-3 gap-2" id="online-tc-grid">
+            <button data-tc="1+0" data-ms="60000" data-inc="0" class="otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">⚡ 1+0</button>
+            <button data-tc="3+0" data-ms="180000" data-inc="0" class="otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">🔥 3+0</button>
+            <button data-tc="3+2" data-ms="180000" data-inc="2000" class="otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">🔥 3+2</button>
+            <button data-tc="5+0" data-ms="300000" data-inc="0" class="otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover">🔥 5+0</button>
+            <button data-tc="10+0" data-ms="600000" data-inc="0" class="otc-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold">⏱ 10+0</button>
+            <button data-tc="15+10" data-ms="900000" data-inc="10000" class="otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover text-emerald-300">⏱ 15+10</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <select id="online-side-select" class="px-2 py-1.5 rounded-lg bg-neo-card neo-border text-xs font-bold text-white focus:outline-none">
+            <select id="online-side-select" class="px-3 py-2 rounded-xl bg-neo-card neo-border text-sm font-bold text-white focus:outline-none">
               <option value="random">🎲 Random Side</option>
               <option value="w">♔ White</option>
               <option value="b">♚ Black</option>
             </select>
-            <label class="flex items-center justify-center gap-2 px-2 py-1.5 rounded-lg bg-neo-card neo-border text-xs font-bold text-white cursor-pointer select-none">
-              <input id="online-public-toggle" type="checkbox" checked class="accent-neo-green" />
+            <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-neo-card neo-border text-sm font-bold text-white cursor-pointer select-none">
+              <input id="online-public-toggle" type="checkbox" checked class="accent-neo-green w-4 h-4" />
               <span>Public Lobby</span>
             </label>
           </div>
-          <button id="btn-create-room" class="btn-green w-full py-2.5 rounded-xl text-white font-extrabold text-xs">
+          <button id="btn-create-room" class="btn-green w-full py-3 rounded-xl text-white font-extrabold text-sm">
             <i class="fa-solid fa-bolt mr-1.5"></i>Create Room
           </button>
         </div>
 
         <!-- Join by Code -->
-        <div class="p-2.5 rounded-xl bg-neo-bg neo-border flex gap-1.5">
-          <input id="join-code-input" type="text" maxlength="6" placeholder="Room Code (e.g. K7M9P2)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-neo-card neo-border text-xs font-mono font-bold uppercase text-white focus:outline-none focus:border-neo-green" />
-          <button id="btn-join-code" class="btn-dark px-3.5 py-1.5 rounded-lg text-xs font-bold text-white">Join</button>
+        <div class="p-3 rounded-xl bg-neo-bg neo-border flex gap-2">
+          <input id="join-code-input" type="text" maxlength="6" placeholder="Room Code (e.g. K7M9P2)" class="flex-1 px-3 py-2 rounded-xl bg-neo-card neo-border text-sm font-mono font-bold uppercase text-white focus:outline-none focus:border-neo-green" />
+          <button id="btn-join-code" class="btn-dark px-4 py-2 rounded-xl text-sm font-bold text-white">Join</button>
         </div>
 
         <!-- Live Public Lobby -->
         <div class="rounded-xl bg-neo-bg neo-border overflow-hidden">
-          <div class="px-3 py-2 border-b border-white/5 flex items-center justify-between">
-            <span class="text-[10px] font-bold text-neo-muted uppercase"><i class="fa-solid fa-users mr-1 text-emerald-400"></i>Live Public Lobby</span>
-            <button id="btn-refresh-lobby" class="text-[11px] font-bold text-neo-green hover:underline"><i class="fa-solid fa-arrows-rotate mr-1"></i>Refresh</button>
+          <div class="px-3.5 py-2.5 border-b border-white/5 flex items-center justify-between">
+            <span class="text-xs font-bold text-neo-muted uppercase"><i class="fa-solid fa-users mr-1.5 text-emerald-400"></i>Live Public Lobby</span>
+            <button id="btn-refresh-lobby" class="text-xs font-bold text-neo-green hover:underline"><i class="fa-solid fa-arrows-rotate mr-1"></i>Refresh</button>
           </div>
-          <div id="public-lobby-list" class="max-h-44 overflow-y-auto p-2 space-y-1.5 text-xs">
+          <div id="public-lobby-list" class="max-h-52 overflow-y-auto p-2.5 space-y-2 text-sm">
             <div class="text-center text-neo-muted py-4">Loading public rooms...</div>
           </div>
         </div>
       </div>
 
       <!-- ACTIVE ROOM VIEW -->
-      <div id="online-room-view" class="hidden space-y-3">
-        <div class="p-3 rounded-2xl bg-neo-ctrl neo-border space-y-2.5">
+      <div id="online-room-view" class="hidden space-y-3.5">
+        <div class="p-4 rounded-2xl bg-neo-ctrl neo-border space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <div class="text-[10px] font-bold text-neo-muted uppercase">Room Code</div>
-              <div id="room-code-display" class="font-mono font-black text-xl tracking-widest text-emerald-400">------</div>
+              <div class="text-xs font-bold text-neo-muted uppercase">Room Code</div>
+              <div id="room-code-display" class="font-mono font-black text-2xl tracking-widest text-emerald-400">------</div>
             </div>
             <div class="text-right">
-              <span id="room-role-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-neo-green/20 text-neo-green border border-neo-green/40">White</span>
-              <div id="room-status-text" class="text-[10px] font-bold text-neo-muted mt-1">Waiting...</div>
+              <span id="room-role-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-neo-green/20 text-neo-green border border-neo-green/40">White</span>
+              <div id="room-tc-badge" class="text-xs font-bold text-emerald-300 mt-1">⏱ 10+0</div>
+              <div id="room-status-text" class="text-xs font-bold text-neo-muted mt-0.5">Waiting...</div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5">
-            <button id="btn-copy-invite" class="btn-green py-2 rounded-xl text-[11px] font-bold text-white"><i class="fa-solid fa-link mr-1"></i>Copy Invite Link</button>
-            <button id="btn-copy-code" class="btn-dark py-2 rounded-xl text-[11px] font-bold text-white"><i class="fa-solid fa-copy mr-1"></i>Copy Code</button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-copy-invite" class="btn-green py-2.5 rounded-xl text-xs font-bold text-white"><i class="fa-solid fa-link mr-1"></i>Copy Invite Link</button>
+            <button id="btn-copy-code" class="btn-dark py-2.5 rounded-xl text-xs font-bold text-white"><i class="fa-solid fa-copy mr-1"></i>Copy Code</button>
           </div>
 
-          <div id="room-active-controls" class="grid grid-cols-3 gap-1.5">
-            <button id="btn-offer-draw" class="py-1.5 rounded-lg bg-neo-bg hover:bg-neo-hover neo-border text-[11px] font-bold text-sky-300">½ Draw</button>
-            <button id="btn-online-resign" class="py-1.5 rounded-lg bg-neo-bg hover:bg-red-950/60 neo-border text-[11px] font-bold text-red-400">Resign</button>
-            <button id="btn-leave-room" class="py-1.5 rounded-lg bg-neo-bg hover:bg-neo-hover neo-border text-[11px] font-bold text-neo-muted">Leave</button>
+          <div id="room-active-controls" class="grid grid-cols-3 gap-2">
+            <button id="btn-offer-draw" class="py-2 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border text-xs font-bold text-sky-300">½ Draw</button>
+            <button id="btn-online-resign" class="py-2 rounded-xl bg-neo-bg hover:bg-red-950/60 neo-border text-xs font-bold text-red-400">Resign</button>
+            <button id="btn-leave-room" class="py-2 rounded-xl bg-neo-bg hover:bg-neo-hover neo-border text-xs font-bold text-neo-muted">Leave</button>
           </div>
 
-          <div id="resign-confirm-bar" class="hidden p-2 rounded-xl bg-red-950/60 border border-red-500/40 flex items-center justify-between text-xs">
+          <div id="resign-confirm-bar" class="hidden p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 flex items-center justify-between text-xs">
             <span class="font-bold text-red-200">Resign match?</span>
-            <div class="flex gap-1.5">
-              <button id="btn-confirm-resign" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold text-[11px]">Yes</button>
-              <button id="btn-cancel-resign" class="px-2 py-1 rounded-lg bg-neo-card text-neo-muted font-bold text-[11px]">No</button>
+            <div class="flex gap-2">
+              <button id="btn-confirm-resign" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-xs">Yes</button>
+              <button id="btn-cancel-resign" class="px-2.5 py-1.5 rounded-lg bg-neo-card text-neo-muted font-bold text-xs">No</button>
             </div>
           </div>
 
-          <div id="room-postgame-controls" class="hidden space-y-1.5">
-            <button id="btn-postgame-review" class="btn-green w-full py-2.5 rounded-xl text-xs font-extrabold text-white">
+          <div id="room-postgame-controls" class="hidden space-y-2">
+            <button id="btn-postgame-review" class="btn-green w-full py-3 rounded-xl text-sm font-extrabold text-white">
               <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Analyze This Game with Stockfish 19
             </button>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button id="btn-rematch" class="btn-dark py-2 rounded-xl text-xs font-bold text-emerald-400"><i class="fa-solid fa-rotate mr-1"></i>Rematch</button>
-              <button id="btn-leave-finished" class="btn-dark py-2 rounded-xl text-xs font-bold text-neo-muted">Leave Room</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-rematch" class="btn-dark py-2.5 rounded-xl text-xs font-bold text-emerald-400"><i class="fa-solid fa-rotate mr-1"></i>Rematch</button>
+              <button id="btn-leave-finished" class="btn-dark py-2.5 rounded-xl text-xs font-bold text-neo-muted">Leave Room</button>
             </div>
           </div>
         </div>
 
         <!-- Room Chat -->
-        <div class="rounded-xl bg-neo-bg neo-border flex flex-col overflow-hidden h-52">
-          <div class="px-3 py-1.5 border-b border-white/5 text-[10px] font-bold text-neo-muted uppercase"><i class="fa-solid fa-comments mr-1 text-sky-400"></i>Live Chat</div>
-          <div id="chat-messages" class="flex-1 overflow-y-auto p-2 space-y-1.5 text-xs">
-            <div class="text-center text-neo-muted text-[11px] py-3">Match chat ready.</div>
+        <div class="rounded-xl bg-neo-bg neo-border flex flex-col overflow-hidden h-56">
+          <div class="px-3.5 py-2 border-b border-white/5 text-xs font-bold text-neo-muted uppercase"><i class="fa-solid fa-comments mr-1.5 text-sky-400"></i>Live Chat</div>
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-2.5 space-y-2 text-sm">
+            <div class="text-center text-neo-muted text-xs py-3">Match chat ready.</div>
           </div>
-          <form id="chat-form" class="p-1.5 border-t border-white/5 flex gap-1.5">
-            <input id="chat-input" type="text" maxlength="160" placeholder="Say hello..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-neo-card neo-border text-xs text-white focus:outline-none focus:border-neo-green" />
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-neo-green text-white text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+          <form id="chat-form" class="p-2 border-t border-white/5 flex gap-2">
+            <input id="chat-input" type="text" maxlength="160" placeholder="Say hello..." class="flex-1 px-3 py-2 rounded-lg bg-neo-card neo-border text-sm text-white focus:outline-none focus:border-neo-green" />
+            <button type="submit" class="px-3.5 py-2 rounded-lg bg-neo-green text-white text-sm font-bold"><i class="fa-solid fa-paper-plane"></i></button>
           </form>
         </div>
       </div>
@@ -871,30 +874,6 @@
       </div>
     </div>
   </aside>
-</div>
-
-<!-- SUPABASE SETTINGS & SQL MODAL -->
-<div id="sb-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-  <div class="bg-neo-card neo-border rounded-2xl p-5 max-w-md w-full space-y-3.5 shadow-2xl">
-    <div class="flex items-center justify-between">
-      <div class="font-extrabold text-base text-white"><i class="fa-solid fa-database text-emerald-400 mr-2"></i>Supabase Settings</div>
-      <button id="btn-close-sb" class="text-neo-muted hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-    </div>
-    <div class="space-y-2">
-      <div>
-        <label class="text-[10px] font-bold text-neo-muted uppercase">Project URL</label>
-        <input id="sb-url-input" type="url" class="w-full mt-1 px-3 py-2 rounded-xl bg-neo-bg neo-border text-xs font-mono text-white focus:outline-none focus:border-neo-green" />
-      </div>
-      <div>
-        <label class="text-[10px] font-bold text-neo-muted uppercase">Publishable / Anon Key</label>
-        <input id="sb-key-input" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-neo-bg neo-border text-xs font-mono text-white focus:outline-none focus:border-neo-green" />
-      </div>
-    </div>
-    <div class="space-y-2">
-      <button id="btn-save-sb" class="btn-green w-full py-2.5 rounded-xl text-white font-extrabold text-xs">Save & Reconnect</button>
-      <button id="btn-copy-sql" class="btn-dark w-full py-2 rounded-xl text-xs font-bold text-emerald-400"><i class="fa-solid fa-code mr-1.5"></i>Copy SQL Schema (chess_games)</button>
-    </div>
-  </div>
 </div>
 
 <!-- GAME OVER MODAL -->
@@ -2318,33 +2297,6 @@
   /* =========================================================================
      11. PRE-WIRED SUPABASE REAL-TIME MULTIPLAYER (chess_games)
   ========================================================================= */
-  const SQL_BACKUP = `create extension if not exists pgcrypto;
-create table if not exists public.chess_games (
-  id uuid default gen_random_uuid() primary key,
-  room_code text unique not null,
-  status text not null default 'waiting',
-  is_public boolean not null default true,
-  time_control text not null default '10+0',
-  initial_ms integer not null default 600000,
-  increment_ms integer not null default 0,
-  white_id text, white_name text, black_id text, black_name text,
-  fen text not null default 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-  pgn text not null default '',
-  moves jsonb not null default '[]'::jsonb,
-  turn text not null default 'w',
-  white_time_ms integer not null default 600000,
-  black_time_ms integer not null default 600000,
-  last_move_at timestamptz,
-  result text, result_reason text, draw_offer_by text,
-  chat jsonb not null default '[]'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-alter table public.chess_games enable row level security;
-drop policy if exists "Allow public multiplayer access" on public.chess_games;
-create policy "Allow public multiplayer access" on public.chess_games for all using (true) with check (true);
-alter publication supabase_realtime add table public.chess_games;`;
-
   const Online = {
     client: null, connected: false, playerId: '', playerName: 'Player',
     room: null, role: null, channel: null, lobbyCh: null, clockInt: null,
@@ -2371,19 +2323,27 @@ alter publication supabase_realtime add table public.chess_games;`;
     },
 
     async connect() {
-      const url = (localStorage.getItem('cf_sb_url') || DEFAULT_SUPABASE_URL).trim();
-      const key = (localStorage.getItem('cf_sb_key') || DEFAULT_SUPABASE_KEY).trim().replace(/\.+$/, '');
-      if (!url || !key || !window.supabase) { this.setConnUI('err', 'Supabase Offline'); return false; }
+      let url = DEFAULT_SUPABASE_URL.trim();
+      let key = DEFAULT_SUPABASE_KEY.trim().replace(/\.+$/, '');
+      try {
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg && cfg.url && cfg.key) { url = cfg.url.trim(); key = cfg.key.trim(); }
+        }
+      } catch (e) {}
+
+      if (!url || !key || !window.supabase) { this.setConnUI('err', 'Multiplayer Offline'); return false; }
       try {
         this.client = window.supabase.createClient(url, key);
         const { error } = await this.client.from('chess_games').select('room_code').limit(1);
         if (error) {
           this.connected = false;
-          this.setConnUI('warn', 'Run SQL Schema (chess_games)');
+          this.setConnUI('warn', 'Server Unavailable');
           return false;
         }
         this.connected = true;
-        this.setConnUI('ok', 'Supabase Connected');
+        this.setConnUI('ok', 'Multiplayer Online');
         this.fetchLobby();
         this.subLobby();
         const code = new URLSearchParams(window.location.search).get('room');
@@ -2409,7 +2369,7 @@ alter publication supabase_realtime add table public.chess_games;`;
     async fetchLobby() {
       const box = $('public-lobby-list');
       if (!box) return;
-      if (!this.connected || !this.client) { box.innerHTML = '<div class="text-center text-neo-muted py-4">Run SQL schema in Supabase to enable public lobby.</div>'; return; }
+      if (!this.connected || !this.client) { box.innerHTML = '<div class="text-center text-neo-muted py-4">Multiplayer server unavailable. Click Reconnect above.</div>'; return; }
       const { data, error } = await this.client.from('chess_games').select('*').eq('is_public', true).eq('status', 'waiting').order('created_at', { ascending: false }).limit(15);
       if (error || !data || !data.length) { box.innerHTML = '<div class="text-center text-neo-muted py-4">No open public rooms. Create one above!</div>'; return; }
       box.innerHTML = '';
@@ -2437,7 +2397,7 @@ alter publication supabase_realtime add table public.chess_games;`;
     },
 
     async createRoom(opts = null) {
-      if (!this.connected) { showToast('Run SQL schema in Supabase first!'); if ($('sb-modal')) $('sb-modal').classList.remove('hidden'); return null; }
+      if (!this.connected) { showToast('Multiplayer server not connected. Click Reconnect.'); return null; }
       const code = this.genCode();
       const tcCfg = opts ? opts.tc : this.tcOpt;
       const sideChoice = opts ? opts.side : ($('online-side-select') ? $('online-side-select').value : 'random');
@@ -2613,6 +2573,7 @@ alter publication supabase_realtime add table public.chess_games;`;
       if (!this.room) return;
       if ($('room-code-display')) $('room-code-display').textContent = this.room.room_code;
       if ($('room-role-badge')) $('room-role-badge').textContent = this.role === 'w' ? '♔ White' : this.role === 'b' ? '♚ Black' : '👁 Spectator';
+      if ($('room-tc-badge')) $('room-tc-badge').textContent = `⏱ ${this.room.time_control || '10+0'}`;
       if ($('room-status-text')) $('room-status-text').textContent = this.room.status === 'waiting' ? 'Waiting for opponent...' : this.room.status === 'active' ? 'Match Live' : `Finished (${this.room.result_reason || ''})`;
       const isP = this.role === 'w' || this.role === 'b';
       if ($('room-active-controls')) $('room-active-controls').classList.toggle('hidden', this.room.status === 'finished');
@@ -2745,24 +2706,11 @@ alter publication supabase_realtime add table public.chess_games;`;
     on('side-btn-sound', 'click', toggleSfx);
     on('mob-btn-sound', 'click', toggleSfx);
 
-    const openSb = () => {
-      if ($('sb-url-input')) $('sb-url-input').value = localStorage.getItem('cf_sb_url') || DEFAULT_SUPABASE_URL;
-      if ($('sb-key-input')) $('sb-key-input').value = localStorage.getItem('cf_sb_key') || DEFAULT_SUPABASE_KEY;
-      if ($('sb-modal')) $('sb-modal').classList.remove('hidden');
-    };
-    on('side-btn-settings', 'click', openSb);
-    on('mob-btn-settings', 'click', openSb);
-    on('btn-open-sb-settings', 'click', openSb);
-    on('btn-close-sb', 'click', () => $('sb-modal') && $('sb-modal').classList.add('hidden'));
-    on('btn-save-sb', 'click', async () => {
-      const u = ($('sb-url-input').value || '').trim();
-      const k = ($('sb-key-input').value || '').trim().replace(/\.+$/, '');
-      localStorage.setItem('cf_sb_url', u); localStorage.setItem('cf_sb_key', k);
+    on('btn-reconnect-online', 'click', async () => {
+      Online.setConnUI('warn', 'Reconnecting...');
       const ok = await Online.connect();
-      showToast(ok ? 'Supabase Connected!' : 'Could not query chess_games table.');
-      if (ok && $('sb-modal')) $('sb-modal').classList.add('hidden');
+      showToast(ok ? 'Multiplayer Connected!' : 'Could not connect to multiplayer server.');
     });
-    on('btn-copy-sql', 'click', () => copyText(SQL_BACKUP, 'SQL Schema copied!'));
 
     // Board Controls
     on('btn-flip', 'click', () => {
@@ -2805,13 +2753,13 @@ alter publication supabase_realtime add table public.chess_games;`;
     });
     document.querySelectorAll('#local-tc-grid .tc-btn').forEach(b => b.addEventListener('click', () => {
       tc = { base: parseInt(b.dataset.base, 10), inc: parseInt(b.dataset.inc, 10) };
-      document.querySelectorAll('#local-tc-grid .tc-btn').forEach(x => x.className = 'tc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-xs font-bold hover:bg-neo-hover');
-      b.className = 'tc-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-xs font-bold';
+      document.querySelectorAll('#local-tc-grid .tc-btn').forEach(x => x.className = 'tc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover');
+      b.className = 'tc-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold';
     }));
     document.querySelectorAll('#local-side-grid .side-btn').forEach(b => b.addEventListener('click', () => {
       playerSide = b.dataset.side;
-      document.querySelectorAll('#local-side-grid .side-btn').forEach(x => x.className = 'side-btn py-1.5 rounded-lg bg-neo-bg neo-border text-neo-muted text-xs font-bold');
-      b.className = 'side-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-xs font-bold';
+      document.querySelectorAll('#local-side-grid .side-btn').forEach(x => x.className = 'side-btn py-2.5 rounded-xl bg-neo-bg neo-border text-neo-muted text-sm font-bold');
+      b.className = 'side-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold';
     }));
     on('btn-new-game', 'click', () => { if (Online.inRoom()) Online.leaveRoom(); else startNewGame(); });
 
@@ -2823,8 +2771,8 @@ alter publication supabase_realtime add table public.chess_games;`;
     });
     document.querySelectorAll('#online-tc-grid .otc-btn').forEach(b => b.addEventListener('click', () => {
       Online.tcOpt = { label: b.dataset.tc, ms: parseInt(b.dataset.ms, 10), inc: parseInt(b.dataset.inc, 10) };
-      document.querySelectorAll('#online-tc-grid .otc-btn').forEach(x => x.className = 'otc-btn py-1.5 rounded-lg bg-neo-bg neo-border text-[11px] font-bold');
-      b.className = 'otc-btn py-1.5 rounded-lg bg-neo-green/20 border border-neo-green text-white text-[11px] font-bold';
+      document.querySelectorAll('#online-tc-grid .otc-btn').forEach(x => x.className = 'otc-btn py-2.5 rounded-xl bg-neo-bg neo-border text-sm font-bold hover:bg-neo-hover');
+      b.className = 'otc-btn py-2.5 rounded-xl bg-neo-green/20 border border-neo-green text-white text-sm font-bold';
     }));
     on('btn-create-room', 'click', () => Online.createRoom());
     on('btn-join-code', 'click', () => Online.joinRoom($('join-code-input') ? $('join-code-input').value : ''));
